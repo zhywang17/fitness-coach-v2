@@ -1,0 +1,46 @@
+name: Publish mobile training
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble verified phone assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p site/wasm
+          cp -R assets site/
+          cp index.html sw.js manifest.webmanifest versions.json icon-192.png icon-512.png THIRD_PARTY_NOTICES.txt site/
+          cp wasm/*.js site/wasm/
+          curl -fsSL --retry 3 https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.35.tgz -o vision.tgz
+          tar xzf vision.tgz --strip-components=1 -C site package/wasm/vision_wasm_internal.wasm package/wasm/vision_wasm_nosimd_internal.wasm
+          cd site
+          curl -fsSL --retry 3 https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task -o lite.task
+          sha256sum -c - <<'HASHES'
+          59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a  lite.task
+          6a5c64584c2ab61c763b6e204afbdbc7ce1caf7f5216187322bca8df94f646bc  wasm/vision_wasm_internal.wasm
+          8a3092d34c79d3f57e6ba8592105e8a90f6b07c27891ffecd14cca428bfd3e31  wasm/vision_wasm_nosimd_internal.wasm
+          HASHES
+          test "$(find . -type f | wc -l)" -eq 15
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment
