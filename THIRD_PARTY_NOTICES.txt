@@ -1,3 +1,20 @@
+Motion data
+
+S Ashlesh Pai, Pratham PN, Advith P, Abhishek Mashetty (2026)
+A Multi-View Raw Video Dataset of Seven Fitness Exercises with Good/Bad Form Labels
+Mendeley Data, V1. https://doi.org/10.17632/kgbb3yn47p.1
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Adaptation: pose extraction, normalization, resampling and group medians.
+No original footage is distributed. No endorsement is implied.
+
+Kimorel contributors (CC0 1.0), five downsampled 3D demonstrations
+https://github.com/alcazardaas/kimorel/blob/9974c997545e3701ae5a636172a7f3e85a35a2da/assets/ASSET_LICENSES.json
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Mandarin prompts synthesized with writeAPoemForYou/piper-voices-zh-AISHELL-3
+https://huggingface.co/writeAPoemForYou/piper-voices-zh-AISHELL-3
+No voice model or synthesis runtime is distributed.
+
 MediaPipe Tasks Vision 0.10.35 and Pose Landmarker Lite
 Copyright The MediaPipe Authors
 https://github.com/google-ai-edge/mediapipe

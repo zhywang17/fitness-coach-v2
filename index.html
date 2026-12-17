@@ -6,14 +6,14 @@
     <meta name="theme-color" content="#102329" />
     <link rel="icon" href="data:," />
     <title>智能私教 · 免手动训练</title>
-    <script type="module" crossorigin src="./assets/index-7AZ-6YKK.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DgN1ToXU.css">
+    <script type="module" crossorigin src="./assets/index-FQ-u2Yzh.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BRqSawR6.css">
   <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head>
   <body>
     <header>
       <div class="bar">
-        <strong class="brand">智能私教 <small>M3.2</small></strong
-        ><span>弯举训练</span>
+        <strong class="brand">智能私教 <small>M4</small></strong
+        ><span>动作训练</span>
       </div>
     </header>
     <button id="notice" hidden role="alert"></button>
@@ -26,10 +26,24 @@
         <summary>相机权限与训练说明</summary>
         <p id="guidance"></p>
         <p>
-          请使用手机系统浏览器打开，避开聊天软件内置浏览器。点击「打开相机预览」时选择允许。相机被其他应用占用时，先退出其他拍摄应用再重试。
+          请使用手机系统浏览器打开，避开聊天软件内置浏览器。点「开启免手动训练」或「打开相机预览」后选择允许。相机被其他应用占用时，先退出其他拍摄应用再重试。
         </p>
         <p>
           免手动模式会自动开始、保存和休息。请保持页面在前台。需要修正时点「手动核对」，或在训练历史修订。可将网页添加到主屏幕，离线资源就绪后无需联网。
+        </p>
+        <p>
+          青色实线是你的手臂，金色虚线是同阶段的示范。手臂自然下垂后开始对齐，可手动指定机位。差异仅供参考，单个角度不能判断动作对错。
+        </p>
+        <p>
+          默认不录像。选择保留时，正式计次才会录制无声视频，可在逐次回放中单独删除。休息和暂停时停止录像。导出记录不含视频。
+        </p>
+        <p>
+          弯举轨迹取自 S Ashlesh Pai、Pratham PN、Advith P、Abhishek Mashetty 的
+          <a href="https://doi.org/10.17632/kgbb3yn47p.1" rel="noreferrer" target="_blank"
+            >Mendeley Data V1</a
+          >（<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer" target="_blank"
+            >CC BY 4.0</a
+          >），经关节提取和分阶段中位数聚合。三维动作示范来自 Kimorel contributors（CC0）。
         </p>
         <button id="retry-cache" hidden>重新准备离线资源</button>
       </details>
