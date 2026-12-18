@@ -1,6 +1,6 @@
 
-const scope=self.registration.scope, prefix='fitness-v2-'+new URL(scope).pathname+'-',key=prefix+'b118d6079c3271ef'
-const assets=["assets/index-BwAOvwuF.css","assets/index-DQsDitiz.js","assets/vision_bundle-BONBdgi3.js","icon-192.png","icon-512.png","index.html","lite.task","manifest.webmanifest","versions.json","wasm/vision_wasm_internal.js","wasm/vision_wasm_internal.wasm","wasm/vision_wasm_nosimd_internal.js","wasm/vision_wasm_nosimd_internal.wasm"].map(p=>new URL(p,scope).href)
+const scope=self.registration.scope, prefix='fitness-v2-'+new URL(scope).pathname+'-',key=prefix+'34199b45e1ba1fb4'
+const assets=["assets/index-BwAOvwuF.css","assets/index-CwPaNm7a.js","assets/vision_bundle-BONBdgi3.js","icon-192.png","icon-512.png","index.html","lite.task","manifest.webmanifest","versions.json","wasm/vision_wasm_internal.js","wasm/vision_wasm_internal.wasm","wasm/vision_wasm_nosimd_internal.js","wasm/vision_wasm_nosimd_internal.wasm"].map(p=>new URL(p,scope).href)
 self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(assets.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==key).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',e=>{
